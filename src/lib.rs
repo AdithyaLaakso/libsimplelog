@@ -33,18 +33,28 @@ struct Logger {
     flush_rate: usize,
     entries: Vec<LogEntry>,
     api_route: &'static str,
+    service: &'static str,
 }
 
 impl Logger {
-    fn new(flush_rate: usize, api_route: &'static str) -> Self {
-        if flush_rate == 0 {
-            panic!("Can't have a zero flush rate");
-        }
-        Logger {
+    async fn new(flush_rate: usize, api_route: &'static str, service: &'static str) -> Self {
+        let mut l = Self {
             flush_rate: flush_rate,
             entries: Vec::new(),
             api_route: api_route,
+            service: service,
+        };
+
+        if flush_rate == 0 {
+            l.push(LogEntry {
+                user_id: None,
+                level: LogLevel::Warning,
+                description: "flush_rate was 0, increasing to 1".to_string(),
+                timestamp: SystemTime::now(),
+            }).await;
         }
+
+        return l;
     }
 
     async fn push(&mut self, entry: LogEntry) -> LogResult {
