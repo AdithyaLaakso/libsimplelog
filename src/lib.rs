@@ -25,7 +25,8 @@ enum LogResult {
 struct LogEntry {
     user_id: Option<Uuid>,
     level: LogLevel,
-    description: String,
+    name: &'static str,
+    details: Option<String>,
     timestamp: SystemTime,
 }
 
@@ -49,7 +50,8 @@ impl Logger {
             l.push(LogEntry {
                 user_id: None,
                 level: LogLevel::Warning,
-                description: "flush_rate was 0, increasing to 1".to_string(),
+                name: "flush_rate was 0, increasing to 1",
+                details: None,
                 timestamp: SystemTime::now(),
             }).await;
         }
@@ -71,7 +73,8 @@ impl Logger {
             self.entries.push(LogEntry {
                 user_id: None,
                 level: LogLevel::Warning,
-                description: "Attempted to push an empty entry list".to_string(),
+                name: "Attempted to push an empty entry list",
+                details: None,
                 timestamp: SystemTime::now(),
             });
         }
