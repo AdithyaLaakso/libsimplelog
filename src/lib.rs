@@ -5,7 +5,7 @@ use serde_json;
 use reqwest;
 
 #[derive(Serialize, Deserialize)]
-enum LogLevel {
+pub enum LogLevel {
     Event,
     Debug,
     Warning,
@@ -13,7 +13,7 @@ enum LogLevel {
     FailureState,
 }
 
-enum LogResult {
+pub enum LogResult {
     Failure,
     Push,
     Flush,
@@ -22,7 +22,7 @@ enum LogResult {
 
 #[derive(Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
-struct LogEntry {
+pub struct LogEntry {
     user_id: Option<Uuid>,
     level: LogLevel,
     name: &'static str,
@@ -30,7 +30,7 @@ struct LogEntry {
     timestamp: SystemTime,
 }
 
-struct Logger {
+pub struct Logger {
     flush_rate: usize,
     entries: Vec<LogEntry>,
     api_route: &'static str,
@@ -38,7 +38,7 @@ struct Logger {
 }
 
 impl Logger {
-    async fn new(flush_rate: usize, api_route: &'static str, service: &'static str) -> Self {
+    pub async fn new(flush_rate: usize, api_route: &'static str, service: &'static str) -> Self {
         let mut l = Self {
             flush_rate: flush_rate,
             entries: Vec::new(),
@@ -59,7 +59,7 @@ impl Logger {
         return l;
     }
 
-    async fn push(&mut self, entry: LogEntry) -> LogResult {
+    pub async fn push(&mut self, entry: LogEntry) -> LogResult {
         self.entries.push(entry);
         if self.entries.len() == self.flush_rate {
             return self.flush().await;
