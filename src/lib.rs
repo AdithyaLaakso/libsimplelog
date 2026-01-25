@@ -15,6 +15,7 @@ pub enum LogLevel {
     FailureState,
 }
 
+#[derive(Debug)]
 pub enum LogError {
     FailedToSerialize(serde_json::Error),
     RequestFailed(reqwest::Error),
