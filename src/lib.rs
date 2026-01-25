@@ -21,6 +21,7 @@ pub enum LogError {
     RequestFailed(reqwest::Error),
 }
 
+#[derive(Debug)]
 pub enum LogSuccess {
     Push,
     Flush,
