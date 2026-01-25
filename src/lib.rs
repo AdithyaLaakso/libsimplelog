@@ -98,12 +98,16 @@ impl Logger {
 
         let client = reqwest::Client::new();
         let res = client.post(self.api_route.clone())
+            .header("Content-Type", "application/json")
             .body(ser)
             .send()
             .await;
 
         return match res {
-            Ok(_) => Ok(LogSuccess::Flush),
+            Ok(_) => {
+                self.entries.clear();
+                Ok(LogSuccess::Flush)
+            }
             Err(e) => Err(LogError::RequestFailed(e)),
         };
     }
